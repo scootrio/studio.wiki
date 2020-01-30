@@ -245,13 +245,15 @@ function createJsonResponse(statusCode, body = '', headers = {}) {
 module.exports = handler;
 ```
 
+## 7. Create Another Trigger and Reference
+
 Create another **Trigger** by connectiong the **GetUser** event to the **GetUserHandler** Compute resource. Then, create a **Reference** by connecting the **GetUserHandler** resource to the **UserStorage** resource we created in Step 4. For this new Reference, give it a _name_ of **GetUserToStorageRef** and set the _allowed action_ to **Read**.
 
 <!-- At this point, your blueprint canvas should look similar to the following: -->
 
 <!-- INSERT PICTURE HERE -->
 
-## 7. Deploy and Test
+## 8. Deploy and Test
 
 Click on the "Deploy" button again to deploy the changes you've made to your application to the cloud. Once the deployment has completed, click on the **GetUser** event and then click on the "Test" tab. Enter the ID from your original test of the **CreateUser** event as the value for the `id` path parameter.
 
