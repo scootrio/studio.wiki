@@ -45,6 +45,8 @@ In the code editor inside the Code tab pane, we are going to place the Node.js c
 ```js
 'use strict';
 
+const AWS = require('aws-sdk');
+
 /**
  * This is the entrypoint for our code and contains the business
  * logic for our handler.
@@ -187,6 +189,8 @@ Drag and drop another **Compute** resource onto the canvas and give it a _name_ 
 
 ```js
 'use strict';
+
+const AWS = require('aws-sdk');
 
 /**
  * This is the entrypoint for our code and contains the business
