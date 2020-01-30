@@ -259,19 +259,17 @@ Click on the "Deploy" button again to deploy the changes you've made to your app
 
 > If you didn't save or don't remember the ID, you can always create a new User by testing the **CreateUser** event again.
 
-Click on "Send Request". You should see a response similar to the one below:
+Click on "Send Request". You should see a response similar to the one below (minus headers):
 
 ```text
 HTTP/1.1 200 OK
 
-[
-    {
-        "id": <integer>,
-        "name": "Luke Skywalker",
-        "username": "masterjedi",
-        "email": "skywalker@starwars.com"
-    }
-]
+{
+    "id": <integer>,
+    "name": "Luke Skywalker",
+    "username": "masterjedi",
+    "email": "skywalker@starwars.com"
+}
 ```
 
 ## Conclusion
