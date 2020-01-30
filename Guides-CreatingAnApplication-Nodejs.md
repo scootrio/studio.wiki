@@ -2,10 +2,10 @@
 
 This guide will walk you through the creation of a simple RESTful API for user information using Scootr Studio. Our API will consist of two endpoints:
 
-| Endpoint      | Method | Functionality                                                                             |
-| :------------ | :----- | :---------------------------------------------------------------------------------------- |
-| `/users`      | `POST` | Create a new user in our database with a randomly generated ID.                           |
-| `/users/{id}` | `GET`  | Get a single item from our database |
+| Endpoint      | Method | Functionality                                                   |
+| :------------ | :----- | :-------------------------------------------------------------- |
+| `/users`      | `POST` | Create a new user in our database with a randomly generated ID. |
+| `/users/{id}` | `GET`  | Get a single item from our database                             |
 
 The items in this guide will have the following format:
 
@@ -46,7 +46,8 @@ In the code editor inside the Code tab pane, we are going to place the Node.js c
 'use strict';
 
 /**
- * This is the entrypoint for our code and contains the business logic for our handler.
+ * This is the entrypoint for our code and contains the business
+ * logic for our handler.
  */
 async function handler(event, context) {
   // Creating our Document Client
@@ -67,7 +68,8 @@ async function handler(event, context) {
   };
 
   const params = {
-    // We will come back to the `CreateUserToStorageRef` environment variable in a moment
+    // We will come back to the `CreateUserToStorageRef` environment
+    // variable in a moment
     TableName: process.env.CreateUserToStorageRef,
     Item: item
   };
@@ -77,13 +79,16 @@ async function handler(event, context) {
     await client.put(params).promise();
     return createJsonResponse(201, item);
   } catch (err) {
-    return createJsonResponse(500, { message: 'Failed to create user', details: err.message });
+    return createJsonResponse(500, {
+      message: 'Failed to create user',
+      details: err.message
+    });
   }
 }
 
 /**
- * This is a helper function that create the JSON response to the HTTP request in the
- * format that AWS Lambda is expecting.
+ * This is a helper function that create the JSON response to the HTTP
+ * request in the format that AWS Lambda is expecting.
  */
 function createJsonResponse(statusCode, body = '', headers = {}) {
   return {
@@ -108,12 +113,13 @@ Now we need a place to store our user data. Since we are using AWS, we are going
 
 <!-- INSERT PICTURE HERE -->
 
-Set the *database engine* to **DynamoDB** and the _collection name_ to **Users**. Then, set the _primary key name_ to **`id`** and set the _primary key type_ to **Number**.
+Set the _database engine_ to **DynamoDB** and the _collection name_ to **Users**. Then, set the _primary key name_ to **`id`** and set the _primary key type_ to **Number**.
 
 <!-- INSERT PICTURE HERE -->
 
 ## 5. Add Connections
-At this point, we have a valid External Event of type HTTP, a Compute Resource, and a Storage Resource. But, in order to do anything userful, we need to connect them all together. We'll start by creating a **Trigger** from our **CreateUser** event to our **CreateUserHandler** Compute resource. 
+
+At this point, we have a valid External Event of type HTTP, a Compute Resource, and a Storage Resource. But, in order to do anything userful, we need to connect them all together. We'll start by creating a **Trigger** from our **CreateUser** event to our **CreateUserHandler** Compute resource.
 
 Click on the gray dot to the right of the **CreateUser** event and drag the connection to the dot to the left of the **CreateUserHandler**.
 
@@ -131,14 +137,15 @@ Remember how in our code from Step 3 above we had the following code as a parame
 
 ```js
 const params = {
-    TableName: process.env.CreateUserToStorageRef,
-    Item: item
-  };
+  TableName: process.env.CreateUserToStorageRef,
+  Item: item
+};
 ```
 
 Notice how the `CreateUserToStorageRef` environment variable is named the same as our Reference from the **CreateUserHandler** resource to the **UserStorage** resource. The library behind the scenes of the Studio makes the resource identifier we need for the `TableName` property available to us as this environment variable. Since the library is generating our resources for us, we can't always predict what it will be, but the library will make sure that our code functions no matter what the generated name is so long as we use this environment variable.
 
 ## 5. Deploy and Test Our First Endpoint
+
 Congratulations! You've created your first request/response chain in Scootr Studio! Let's deploy it so that we can test how it works. Click on the **Deploy** button in the toolbar above the blueprint canvas.
 
 <!-- INSERT PICTURE HERE -->
@@ -149,9 +156,9 @@ Now let's test our endpoint. Click on the **CreateUser** event and then click on
 
 ```json
 {
-    "name": "Luke Skywalker",
-    "username": "masterjedi",
-    "email": "skywalker@starwars.com"
+  "name": "Luke Skywalker",
+  "username": "masterjedi",
+  "email": "skywalker@starwars.com"
 }
 ```
 
@@ -171,6 +178,7 @@ HTTP/1.1 201 Created
 Make note of the returned `id`. We will be using it later.
 
 ## 6. Create Our Second HTTP Event and Handler
+
 Now let's add our second API endpoint to the application. Drag and drop another **External Event** onto the canvas, give it a _name_ of **GetUser** and a _type_ of **HTTP**. Set the _url_ to **`/users/{id}`** and the _method_ to **`GET`**.
 
 <!-- INSERT PICTURE HERE -->
@@ -181,20 +189,22 @@ Drag and drop another **Compute** resource onto the canvas and give it a _name_ 
 'use strict';
 
 /**
- * This is the entrypoint for our code and contains the business logic for our handler.
+ * This is the entrypoint for our code and contains the business
+ * logic for our handler.
  */
 async function handler(event, context) {
   // Creating our Document Client
   const client = new AWS.DynamoDB.DocumentClient();
 
-  // Get the ID from the URL. It will be a string, so we need to turn it into
-  // a number, since this is the type of the primary key in our database.
+  // Get the ID from the URL. It will be a string, so we need to turn
+  // it into a number, since this is the type of the primary key in
+  // our database.
   const id = Number(event.pathParameters.id);
 
   const params = {
     TableName: process.env.GetUserToStorageRef,
     Key: {
-        id: id
+      id: id
     }
   };
 
@@ -203,13 +213,16 @@ async function handler(event, context) {
     const response = await client.get(params).promise();
     return createJsonResponse(201, response.Item);
   } catch (err) {
-    return createJsonResponse(500, { message: 'Failed to get user with id: ' + id, details: err.message });
+    return createJsonResponse(500, {
+      message: 'Failed to get user with id: ' + id,
+      details: err.message
+    });
   }
 }
 
 /**
- * This is a helper function that create the JSON response to the HTTP request in the
- * format that AWS Lambda is expecting.
+ * This is a helper function that create the JSON response to the HTTP 
+ * request in the format that AWS Lambda is expecting.
  */
 function createJsonResponse(statusCode, body = '', headers = {}) {
   return {
@@ -235,7 +248,8 @@ Create another **Trigger** by connectiong the **GetUser** event to the **GetUser
 <!-- INSERT PICTURE HERE -->
 
 ## 7. Deploy and Test
-Click on the "Deploy" button again to deploy the changes you've made to your application to the cloud. Once the deployment has completed, click on the **GetUser** event and then click on the "Test" tab. Enter the ID from your original test of the **CreateUser** event as the value for the `id` path parameter. 
+
+Click on the "Deploy" button again to deploy the changes you've made to your application to the cloud. Once the deployment has completed, click on the **GetUser** event and then click on the "Test" tab. Enter the ID from your original test of the **CreateUser** event as the value for the `id` path parameter.
 
 > If you didn't save or don't remember the ID, you can always create a new User by testing the **CreateUser** event again.
 
@@ -255,6 +269,7 @@ HTTP/1.1 200 OK
 ```
 
 ## Conclusion
+
 [aws-driver]: https://github.com/scootrio/scootr-aws/wiki
 
 And that's it! You've successfully created a simple RESTful API for user information using Scootr Studio. Feel free to extend your user application by adding more endpoints for updating a user, deleting a user, and getting a list of all the users. You may find the [Scootr AWS Driver][aws-driver] documentation helpful for implementing these additional functionalities.
