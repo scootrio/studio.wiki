@@ -5,7 +5,7 @@ This guide will walk you through the creation of a simple RESTful API for user i
 | Endpoint      | Method | Functionality                                                                             |
 | :------------ | :----- | :---------------------------------------------------------------------------------------- |
 | `/users`      | `POST` | Create a new user in our database with a randomly generated ID.                           |
-| `/users/{id}` | `GET`  | Get a single item from our database, or return `404 Not Found` if the item doesn't exist. |
+| `/users/{id}` | `GET`  | Get a single item from our database |
 
 The items in this guide will have the following format:
 
