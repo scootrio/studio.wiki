@@ -33,8 +33,6 @@ The linked documentation provides more insights into the driver implementation, 
 Scootr is built to be as flexible as possible, but it thrives in microservice-based systems and serverless applications.
 
 ## Getting Started
-[tutorial]: https://youtube.com/TUTORIAL_LINK_HERE
+[guide]: ./Guides-CreatingAnApplication-Nodejs
 
-You can start learning more about Scootr Studio by viewing this [introductory tutorial][tutorial]. The tutorial walks through the creation of a simple serverless application that responds to events from a RESTful API endpoint.
-
-You can also view more Studio concepts by visiting the links below. Similar links are also in the sidebar.
+You can start learning more about Scootr Studio by going through this [introductory guide][guide]. The guide walks through the creation of a simple serverless application that responds to events from a RESTful API endpoint.
