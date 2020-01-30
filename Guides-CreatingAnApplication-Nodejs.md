@@ -26,7 +26,7 @@ The first thing we need to do is configure our Scootr application by setting the
 
 ## 2. Create Our First HTTP Event
 
-Since we are creating a RESTful API, we need to create some HTTP events that we can use to trigger our business logic. Drag an **External Event** from the resource bar to the left of the blueprint canvas and drop it onto the canvas. Then, set the _name_ of the External Event resource to **CreateItem** and give the event a _type_ of **HTTP**.
+Since we are creating a RESTful API, we need to create some HTTP events that we can use to trigger our business logic. Drag an **External Event** from the resource bar to the left of the blueprint canvas and drop it onto the canvas. Then, set the _name_ of the External Event resource to **CreateUser** and give the event a _type_ of **HTTP**.
 
 <!-- INSERT PICTURE HERE -->
 
