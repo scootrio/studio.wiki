@@ -215,7 +215,7 @@ async function handler(event, context) {
   // Make our request
   try {
     const response = await client.get(params).promise();
-    return createJsonResponse(201, response.Item);
+    return createJsonResponse(200, response.Item);
   } catch (err) {
     return createJsonResponse(500, {
       message: 'Failed to get user with id: ' + id,
