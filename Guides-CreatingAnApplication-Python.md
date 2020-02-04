@@ -1,4 +1,4 @@
-# Creating A Node.js Application Using Scootr Studio
+# Creating A Python Application Using Scootr Studio
 
 > View this tutorial in [Node.js](./Guides-CreatingAnApplication-Nodejs)
 
