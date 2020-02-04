@@ -28,7 +28,7 @@ The first thing we need to do is configure our Scootr application. Using the inp
 
 1. Set the _application name_ to **UserApplication**
 1. Set the _provider_ to **AWS**
-1. Set the _region_ to **US WEST 2**
+1. Set the _region_ to **US West 2**
 
 ## 2. Create Our First HTTP Event
 
