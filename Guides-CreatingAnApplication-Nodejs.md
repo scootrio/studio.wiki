@@ -38,7 +38,7 @@ Since we are creating a RESTful API, we need to create some HTTP events that we 
 1. Set the _name_ of the External Event resource to **CreateUser**
 1. Give the event a _type_ of **HTTP**
 1. Set the _URL_ of the HTTP event to **`/users`**
-1. Set the _method_ to **`POST`**.
+1. Set the _method_ to **`POST`**
 
 <!-- INSERT PICTURE HERE -->
 
@@ -57,7 +57,8 @@ In the code editor inside the "Code" tab pane, we are going to place the Node.js
 ```js
 'use strict';
 
-// This is the AWS SDK for Node.js. We will be using it to access our storage resource later.
+// This is the AWS SDK for Node.js. We will be using it to access 
+// our storage resource later.
 const AWS = require('aws-sdk');
 
 /**
