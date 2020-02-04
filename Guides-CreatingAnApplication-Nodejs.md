@@ -163,7 +163,7 @@ Next, we will add a **Reference** from our **CreateUserHandler** to the **UserSt
 1. Drag the connection to the dot to the left of the **UserStorage**
 1. Drop the connection onto the endpoint to create a new Reference connection
 1. Set the _name_ of the reference to **CreateUserToStorageRef**
-1. set the _allowed action_ to **Create**
+1. Set the _allowed action_ to **Create**
 
 <!-- INSERT PICTURE HERE -->
 
