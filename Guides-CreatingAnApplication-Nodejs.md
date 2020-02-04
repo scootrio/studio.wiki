@@ -234,7 +234,7 @@ Once a compute resource has started receiving events, we can view logs from the 
 
 > **NOTE:** The Studio shows logs up to 30 minutes before the "Logs" pane was opened
 
-## 6. Create Our Second HTTP Event and Handler
+## 6. Create Our Second HTTP Event
 
 Now let's add our second API endpoint to the application. 
 
@@ -245,6 +245,10 @@ Now let's add our second API endpoint to the application.
 1. Set the _method_ to **`GET`**
 
 <!-- INSERT PICTURE HERE -->
+
+## 7. Create Our Second Compute Resource
+
+Time to set up the handler for our second HTTP event.
 
 1. Drag and drop another **Compute** resource onto the canvas
 1. Give it a _name_ of **GetUserHandler**
@@ -310,7 +314,7 @@ function createJsonResponse(statusCode, body = '', headers = {}) {
 module.exports = handler;
 ```
 
-## 7. Create Another Trigger and Reference
+## 8. Create Another Trigger and Reference
 
 Now let's connect the dots between the resources implementing this new endpoint's logic.
 
@@ -323,7 +327,7 @@ Now let's connect the dots between the resources implementing this new endpoint'
 
 <!-- INSERT PICTURE HERE -->
 
-## 8. Deploy Changes and Test
+## 9. Deploy Changes and Test
 
 Now we need to update our deployed application with our changes.
 
