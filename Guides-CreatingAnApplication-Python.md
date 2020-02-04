@@ -52,7 +52,7 @@ Now that we have an HTTP event configured, we need to create a Compute Resource 
 
 <!-- INSERT PICTURE HERE -->
 
-In the code editor inside the "Code" tab pane, we are going to place the Node.js code that will create a new user based on information we get from the request body. Take a moment to read through the code below to help you understand how the compute resource will operate.
+In the code editor inside the "Code" tab pane, we are going to place the Python code that will create a new user based on information we get from the request body. Take a moment to read through the code below to help you understand how the compute resource will operate.
 
 ```python
 import boto3
