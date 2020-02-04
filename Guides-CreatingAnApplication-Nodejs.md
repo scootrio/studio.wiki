@@ -226,9 +226,9 @@ The Studio makes it easy to test our external HTTP events by providing a RESTful
 
 Once a compute resource has started receiving events, we can view logs from the processing that takes place in the "Logs" tab of the Compute resource details pane.
 
-- Click on the **CreateUserHandler** resource
-- Click on the "Logs" tab
-- Wait for the Studio to connect to the log stream. Once it is connected and starts receiving events, you will be able to see the logs from AWS CloudWatch.
+1. Click on the **CreateUserHandler** resource
+1. Click on the "Logs" tab
+1. Wait for the Studio to connect to the log stream. Once it is connected and starts receiving events, you will be able to see the logs from AWS CloudWatch.
 
 > **NOTE:** Logs are polled once a second, so it may take some time for all of the logs to be displayed after the resource has received an event.
 
