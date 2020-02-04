@@ -302,8 +302,9 @@ def endpoint(event, context):
 
 class CustomJsonEncoder(json.JSONEncoder):
     """
-    This is a custom class that allows the `json` library to encode decimal types without
-    throwing an error. The encoder is used in the `create_json_response` method below.
+    This is a custom class that allows the `json` library to encode 
+    decimal types without throwing an error. The encoder is used in the 
+    `create_json_response` method below.
     """
     def default(self, obj):
         if isinstance(obj, decimal.Decimal):
@@ -313,8 +314,8 @@ class CustomJsonEncoder(json.JSONEncoder):
 
 def create_json_response(code, body = {}, headers = {}):
     """
-    Creates the AWS Lambda response necessary for responding to API Gateway events when
-    the response body is formatted as JSON.
+    Creates the AWS Lambda response necessary for responding to API 
+    Gateway events when the response body is formatted as JSON.
     """
     original_headers = {
         "Content-Type": "application/json",
