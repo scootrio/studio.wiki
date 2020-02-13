@@ -4,6 +4,10 @@ This wiki contains documentation for Scootr Studio and information about common 
 ## What Is Scootr Studio?
 Scootr Studio is a web application that provides a next-generation integrated development environment (IDE) for cloud-based applications. Specifically, the Studio is built using the Scootr runtime library that provides the necessary abstractions for representing the software architecture of a system as a data model. Hosting provider-specific drivers are used to build your application and deploy it to the cloud.
 
+<p align="center">
+  <img style="width: 100%" src="./images/guide-13.png" />
+</p>
+
 ## How Does It Work?
 [scootr]: https://github.com/scootrio/scootr/wiki
 
