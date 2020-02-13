@@ -256,7 +256,7 @@ Once a compute resource has started receiving events, we can view logs from the 
 > **NOTE:** The Studio shows logs up to 30 minutes before the "Logs" pane was opened
 
 <p align="center">
-  <img style="width: 100%" src="./images/guide-09.png" />
+  <img style="width: 100%" src="./images/guide-09-node.png" />
 </p>
 
 ## 6. Create Our Second HTTP Event

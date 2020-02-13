@@ -30,6 +30,10 @@ The first thing we need to do is configure our Scootr application. Using the inp
 1. Set the _provider_ to **AWS**
 1. Set the _region_ to **US West 2**
 
+<p align="center">
+  <img style="width: 100%" src="./images/guide-01.png" />
+</p>
+
 ## 2. Create Our First HTTP Event
 
 Since we are creating a RESTful API, we need to create some HTTP events that we can use to trigger our business logic.
@@ -40,7 +44,9 @@ Since we are creating a RESTful API, we need to create some HTTP events that we 
 1. Set the _URL_ of the HTTP event to **`/users`**
 1. Set the _method_ to **`POST`**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-02.png" />
+</p>
 
 ## 3. Create Our First Event Handler
 
@@ -50,7 +56,9 @@ Now that we have an HTTP event configured, we need to create a Compute Resource 
 1. Set the _name_ of the Compute Resource to **CreateUserHandler**
 1. Set the _runtime_ to **Python 3.8**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-03-python.png" />
+</p>
 
 In the code editor inside the "Code" tab pane, we are going to place the Python code that will create a new user based on information we get from the request body. Take a moment to read through the code below to help you understand how the compute resource will operate.
 
@@ -146,7 +154,9 @@ Now we need a place to store our user data. Since we are using AWS, we are going
 1. Give it a _primary key name_ of **`id`**
 1. Set the _primary key type_ to **Number**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-04.png" />
+</p>
 
 ## 5. Add Connections
 
@@ -160,7 +170,9 @@ We'll start by creating a **Trigger** from our **CreateUser** event to our **Cre
 1. Drag the connection to the dot to the left of the **CreateUserHandler**
 1. Drop the connection onto the endpoint to create a new Trigger connection
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-05.png" />
+</p>
 
 Triggers do not need any additional configuration, so now we can move on to creating a Reference.
 
@@ -174,7 +186,9 @@ Next, we will add a **Reference** from our **CreateUserHandler** to the **UserSt
 1. Set the _name_ of the reference to **CreateUserToStorageRef**
 1. Set the _allowed action_ to **Create**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-06.png" />
+</p>
 
 #### Using the Reference In Code
 
@@ -192,7 +206,9 @@ Congratulations! You've created your first request/response chain in Scootr Stud
 
 1. Click on the **Deploy** button in the toolbar above the blueprint canvas
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-07.png" />
+</p>
 
 You'll be able to see status updates about your deployment in the left of the status bar at the bottom of the application (bottom left of the screen). Once the deployment has finished, the loading circle will disappear and a message indicating the deployment success will appear.
 
@@ -228,6 +244,10 @@ The Studio makes it easy to test our external HTTP events by providing a RESTful
 
 1. Make note of the returned `id`. We will be using it later.
 
+<p align="center">
+  <img style="width: 100%" src="./images/guide-08.png" />
+</p>
+
 ### Viewing Compute Resource Logs
 
 Once a compute resource has started receiving events, we can view logs from the processing that takes place in the "Logs" tab of the Compute resource details pane.
@@ -240,6 +260,10 @@ Once a compute resource has started receiving events, we can view logs from the 
 
 > **NOTE:** The Studio shows logs up to 30 minutes before the "Logs" pane was opened
 
+<p align="center">
+  <img style="width: 100%" src="./images/guide-09-python.png" />
+</p>
+
 ## 6. Create Our Second HTTP Event
 
 Now let's add our second API endpoint to the application. 
@@ -250,7 +274,9 @@ Now let's add our second API endpoint to the application.
 1. Give it a _url_ of **`/users/{id}`**
 1. Set the _method_ to **`GET`**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-10.png" />
+</p>
 
 ## 7. Create Our Second Compute Resource
 
@@ -259,6 +285,10 @@ Time to set up the handler for our second HTTP event.
 1. Drag and drop another **Compute** resource onto the canvas
 1. Give it a _name_ of **GetUserHandler**
 1. Set the _runtime_ to **Python 3.8**
+
+<p align="center">
+  <img style="width: 100%" src="./images/guide-11-python.png" />
+</p>
 
 Use the following as the code for this Compute resource:
 
@@ -339,9 +369,11 @@ Now let's connect the dots between the resources implementing this new endpoint'
 1. Give this new Reference a _name_ of **GetUserToStorageRef**
 1. Set the _allowed action_ to **Read**
 
-<!-- At this point, your blueprint canvas should look similar to the following: -->
+At this point, your blueprint canvas should look similar to the following:
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-12.png" />
+</p>
 
 ## 9. Deploy Changes and Test
 
@@ -368,6 +400,10 @@ Once the deployment has completed:
     ```
 
 > If you didn't save or don't remember the ID, you can always create a new User by testing the **CreateUser** event again.
+
+<p align="center">
+  <img style="width: 100%" src="./images/guide-13.png" />
+</p>
 
 ## Conclusion
 
