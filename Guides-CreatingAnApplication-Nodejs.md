@@ -30,7 +30,6 @@ The first thing we need to do is configure our Scootr application. Using the inp
 1. Set the _provider_ to **AWS**
 1. Set the _region_ to **US West 2**
 
-<!-- INSERT PICTURE HERE -->
 <p align="center">
   <img style="width: 100%" src="./images/guide-01.png" />
 </p>
@@ -46,7 +45,9 @@ Since we are creating a RESTful API, we need to create some HTTP events that we 
 1. Set the _URL_ of the HTTP event to **`/users`**
 1. Set the _method_ to **`POST`**
 
-<!-- INSERT PICTURE HERE -->
+<p align="center">
+  <img style="width: 100%" src="./images/guide-02.png" />
+</p>
 
 ## 3. Create Our First Event Handler
 
